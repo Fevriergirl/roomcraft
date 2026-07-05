@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "roomcraft inventory",
+  "type": "object",
+  "required": ["scan", "room", "zones", "items"],
+  "definitions": {
+    "confidence": { "enum": ["measured", "estimated", "guessed"] },
+    "measurement": {
+      "type": "object",
+      "required": ["value", "confidence"],
+      "properties": {
+        "value": { "type": "number" },
+        "confidence": { "$ref": "#/definitions/confidence" }
+      }
+    }
+  },
+  "properties": {
+    "scan": {
+      "type": "object",
+      "required": ["scan_id", "date", "capture_method", "scope"],
+      "properties": {
+        "scan_id": { "type": "string" },
+        "date": { "type": "string" },
+        "capture_method": { "type": "string" },
+        "photo_count": { "type": "integer" },
+        "scope": {
+          "type": "object",
+          "required": ["coverage", "excluded_storage"],
+          "properties": {
+            "coverage": { "enum": ["visible_surfaces_only", "includes_opened_storage", "full_audit"] },
+            "excluded_storage": { "type": "array", "items": { "type": "string" } },
+            "notes": { "type": "string" }
+          }
+        },
+        "user_measurements": { "type": "object" }
+      }
+    },
+    "room": {
+      "type": "object",
+      "required": ["room_type", "dimensions"],
+      "properties": {
+        "room_type": { "type": "string" },
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "length_in": { "$ref": "#/definitions/measurement" },
+            "width_in": { "$ref": "#/definitions/measurement" },
+            "height_in": { "$ref": "#/definitions/measurement" }
+          }
+        },
+        "fixed_elements": { "type": "array" },
+        "traffic_paths": { "type": "array", "items": { "type": "string" } },
+        "lighting": { "type": "object" }
+      }
+    },
+    "zones": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["zone_id", "name", "clutter_score"],
+        "properties": {
+          "zone_id": { "type": "string" },
+          "name": { "type": "string" },
+          "wall": { "type": "string" },
+          "current_function": { "type": "string" },
+          "intended_function": { "type": "string" },
+          "clutter_score": { "type": "number", "minimum": 0, "maximum": 10 },
+          "clutter_notes": { "type": "string" }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "label", "category", "zone_id", "condition", "ownership", "sentimental", "perception_confidence"],
+        "properties": {
+          "item_id": { "type": "string" },
+          "label": { "type": "string" },
+          "category": { "type": "string" },
+          "subcategory": { "type": "string" },
+          "zone_id": { "type": "string" },
+          "quantity": { "type": "integer", "minimum": 1 },
+          "size_estimate_in": { "type": "object" },
+          "condition": { "enum": ["good", "worn", "broken", "expired", "unknown"] },
+          "ownership": { "enum": ["primary_user", "other_household_member", "shared", "unknown"] },
+          "sentimental": { "type": "boolean" },
+          "usage_frequency": { "enum": ["daily", "weekly", "monthly", "rarely", "never", "unknown"] },
+          "occlusion_note": { "type": ["string", "null"] },
+          "perception_confidence": { "enum": ["high", "medium", "low"] }
+        }
+      }
+    },
+    "organizer_output": {
+      "type": "object",
+      "required": ["dispositions", "projected_state", "design_assumptions"],
+      "properties": {
+        "dispositions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["item_id", "action", "reasoning"],
+            "properties": {
+              "item_id": { "type": "string" },
+              "action": { "enum": ["keep", "relocate", "donate", "discard", "review"] },
+              "destination_zone": { "type": "string" },
+              "destination_detail": { "type": "string" },
+              "reasoning": { "type": "string" },
+              "safety_flags": { "type": "array", "items": { "type": "string" } },
+              "review_required": { "type": "boolean" }
+            }
+          }
+        },
+        "projected_state": {
+          "type": "object",
+          "properties": {
+            "items_removed": { "type": "array", "items": { "type": "string" } },
+            "items_relocated": { "type": "array" },
+            "storage_deficit": { "type": "array" }
+          }
+        },
+        "design_assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["assumption", "criticality"],
+            "properties": {
+              "assumption": { "type": "string" },
+              "criticality": { "enum": ["load_bearing", "cosmetic"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

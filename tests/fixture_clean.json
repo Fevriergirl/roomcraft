@@ -1,0 +1,47 @@
+{
+  "scan": {
+    "scan_id": "test-02",
+    "date": "2026-07-04",
+    "capture_method": "photos_with_hand_measurements",
+    "photo_count": 8,
+    "scope": {
+      "coverage": "visible_surfaces_only",
+      "excluded_storage": ["desk drawers x3"]
+    },
+    "user_measurements": {"wall_north_in": 144, "wall_east_in": 120}
+  },
+  "room": {
+    "room_type": "craft_room",
+    "dimensions": {
+      "length_in": {"value": 144, "confidence": "measured"},
+      "width_in": {"value": 120, "confidence": "measured"}
+    }
+  },
+  "zones": [
+    {"zone_id": "z1", "name": "work_table", "clutter_score": 6},
+    {"zone_id": "z2", "name": "supply_shelving", "clutter_score": 8}
+  ],
+  "items": [
+    {"item_id": "i001", "label": "dried-out glue bottles", "category": "craft_supplies", "zone_id": "z1", "quantity": 4, "condition": "expired", "ownership": "primary_user", "sentimental": false, "usage_frequency": "never", "perception_confidence": "high"},
+    {"item_id": "i002", "label": "scissors", "category": "craft_supplies", "zone_id": "z1", "quantity": 3, "condition": "good", "ownership": "primary_user", "sentimental": false, "usage_frequency": "weekly", "perception_confidence": "high"},
+    {"item_id": "i003", "label": "yarn bin", "category": "craft_supplies", "zone_id": "z1", "condition": "good", "ownership": "primary_user", "sentimental": false, "usage_frequency": "monthly", "perception_confidence": "high"},
+    {"item_id": "i004", "label": "paper stack", "category": "documents", "zone_id": "z1", "condition": "unknown", "ownership": "primary_user", "sentimental": false, "usage_frequency": "unknown", "perception_confidence": "medium"}
+  ],
+  "organizer_output": {
+    "dispositions": [
+      {"item_id": "i001", "action": "discard", "reasoning": "condition=expired, adhesive unusable", "review_required": false},
+      {"item_id": "i002", "action": "discard", "reasoning": "keeping 1 of 3; two exact duplicates removed", "review_required": false},
+      {"item_id": "i003", "action": "relocate", "destination_zone": "z2", "destination_detail": "labeled bin, shelf 2", "reasoning": "usage_frequency=monthly; move off daily work surface"},
+      {"item_id": "i004", "action": "review", "reasoning": "may contain documents", "safety_flags": ["possible_documents"], "review_required": true}
+    ],
+    "projected_state": {
+      "items_removed": ["i001"],
+      "items_relocated": [{"item_id": "i003", "to_zone": "z2"}],
+      "storage_deficit": [{"zone_id": "z2", "need": "one labeled bin", "est_volume_cuft": 2}]
+    },
+    "design_assumptions": [
+      {"assumption": "work table stays centered", "criticality": "load_bearing"},
+      {"assumption": "glue bottles discarded", "criticality": "cosmetic"}
+    ]
+  }
+}

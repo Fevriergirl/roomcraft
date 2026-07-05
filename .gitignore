@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+# room photos may contain private interiors — decide per-room before committing
+rooms/*/photos/*
+!rooms/*/photos/.gitkeep
