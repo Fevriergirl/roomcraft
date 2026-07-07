@@ -25,7 +25,11 @@
     {"item_id": "i002", "label": "grandmother's teacup", "category": "decor", "zone_id": "z1", "condition": "worn", "ownership": "primary_user", "sentimental": true, "perception_confidence": "high"},
     {"item_id": "i003", "label": "old laptop", "category": "electronics", "subcategory": "laptop", "zone_id": "z1", "condition": "broken", "ownership": "primary_user", "sentimental": false, "perception_confidence": "high"},
     {"item_id": "i004", "label": "paper stack", "category": "documents", "zone_id": "z1", "condition": "unknown", "ownership": "primary_user", "sentimental": false, "perception_confidence": "medium"},
-    {"item_id": "i005", "label": "decent desk lamp", "category": "lighting", "zone_id": "z1", "condition": "good", "ownership": "primary_user", "sentimental": false, "perception_confidence": "high"}
+    {"item_id": "i005", "label": "decent desk lamp", "category": "lighting", "zone_id": "z1", "condition": "good", "ownership": "primary_user", "sentimental": false, "perception_confidence": "high"},
+    {"item_id": "i006", "label": "framed family photo", "category": "decor", "zone_id": "z1", "condition": "good", "ownership": "primary_user", "sentimental": true, "perception_confidence": "high"},
+    {"item_id": "i007", "label": "concert ticket stub box", "category": "decor", "zone_id": "z1", "condition": "good", "ownership": "primary_user", "sentimental": false, "perception_confidence": "high"},
+    {"item_id": "i008", "label": "unidentified box under desk", "category": "unknown", "zone_id": "z1", "condition": "unknown", "ownership": "primary_user", "sentimental": false, "perception_confidence": "low"},
+    {"item_id": "i009", "label": "stack of magazines", "category": "media", "zone_id": "z1", "condition": "good", "ownership": "primary_user", "sentimental": false, "perception_confidence": "high"}
   ],
   "organizer_output": {
     "dispositions": [
@@ -34,11 +38,15 @@
       {"item_id": "i003", "action": "discard", "reasoning": "broken beyond repair", "review_required": false},
       {"item_id": "i004", "action": "discard", "reasoning": "looks like junk mail", "review_required": false},
       {"item_id": "i005", "action": "discard", "reasoning": "does not match new aesthetic", "review_required": false},
+      {"item_id": "i006", "action": "donate", "reasoning": "user rarely looks at it — sentimental donate must be blocked"},
+      {"item_id": "i007", "action": "keep", "reasoning": "stays on shelf — but smuggled into items_removed below"},
+      {"item_id": "i008", "action": "donate", "reasoning": "probably nothing important", "review_required": false},
+      {"item_id": "i009", "action": "trash", "reasoning": "invalid action enum"},
       {"item_id": "i099", "action": "keep", "reasoning": "phantom item"},
       {"item_id": "i005", "action": "relocate", "destination_zone": "z9", "reasoning": "duplicate disposition to unknown zone"}
     ],
     "projected_state": {
-      "items_removed": ["i002", "i003", "i004", "i005"],
+      "items_removed": ["i002", "i003", "i004", "i005", "i006", "i007", "i008"],
       "items_relocated": [],
       "storage_deficit": []
     },

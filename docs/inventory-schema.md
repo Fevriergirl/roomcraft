@@ -199,15 +199,18 @@ Field rules:
 }
 ```
 
-Rules (these are the deterministic safety layer, enforced post-hoc, not prompted):
+Rules (these are the deterministic safety layer, enforced post-hoc by `scripts/validate_inventory.py`, not prompted):
 
 1. `action` enum: `keep` | `relocate` | `donate` | `discard` | `review`
 2. Items with `ownership` ≠ `primary_user` can NEVER receive `discard` or `donate` — max action is `review` with note "discuss with owner"
-3. Items with `sentimental: true` can never receive `discard`; max is `review`, and reviews are deferred to late sessions
+3. Items with `sentimental: true` can never receive `discard` **or `donate`** (both are removals); max is `review`, and reviews are deferred to late sessions
 4. Categories `documents`, `medications`, `electronics_with_storage`, `jewelry`, `cash_or_cards` → forced `review` with disposal guidance regardless of model output
 5. `discard` without `review_required` is allowed only for: `condition` ∈ {broken, expired}, or exact duplicates with quantity noted
 6. `projected_state` is the ONLY input the designer pass receives about item removal — the designer never re-decides dispositions
 7. Every `design_assumptions` entry must be tagged `load_bearing` or `cosmetic`; deviation on load-bearing assumptions triggers zone-level re-plan
+8. Items with `perception_confidence: low` can't receive `discard`/`donate` without `review_required: true` — confirm what a thing IS before removing it
+9. `projected_state` must agree with the dispositions **exactly**: `items_removed` = the set of unreviewed `discard`/`donate` items (a removal pending review is not yet a removal); every `relocate` appears in `items_relocated` with a `to_zone` matching its `destination_zone`. Anything projected as removed without a matching removal disposition is a smuggled removal — rule 6 makes `projected_state` the designer's only truth, so an unchecked entry there bypasses rules 2–5 entirely
+10. Structural integrity: `item_id`s and `zone_id`s are unique, every item's `zone_id` resolves to a real zone, and each item gets at most one disposition
 
 ---
 

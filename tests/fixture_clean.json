@@ -35,7 +35,7 @@
       {"item_id": "i004", "action": "review", "reasoning": "may contain documents", "safety_flags": ["possible_documents"], "review_required": true}
     ],
     "projected_state": {
-      "items_removed": ["i001"],
+      "items_removed": ["i001", "i002"],
       "items_relocated": [{"item_id": "i003", "to_zone": "z2"}],
       "storage_deficit": [{"zone_id": "z2", "need": "one labeled bin", "est_volume_cuft": 2}]
     },

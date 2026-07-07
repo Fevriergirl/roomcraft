@@ -109,7 +109,12 @@
               "reasoning": { "type": "string" },
               "safety_flags": { "type": "array", "items": { "type": "string" } },
               "review_required": { "type": "boolean" }
-            }
+            },
+            "if": {
+              "properties": { "action": { "const": "relocate" } },
+              "required": ["action"]
+            },
+            "then": { "required": ["destination_zone"] }
           }
         },
         "projected_state": {

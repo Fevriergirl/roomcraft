@@ -26,8 +26,11 @@ This metric is frozen. See `docs/critic-rubric.md` for the full protocol.
 docs/       inventory-schema.md, critic-rubric.md — the two load-bearing specs
 prompts/    the pipeline, as prompts (this IS the Phase 0 implementation)
 schema/     machine-readable JSON Schema for inventory validation
-scripts/    validate_inventory.py — schema check + deterministic safety rules
+scripts/    validate_inventory.py — schema check + safety rules + projected-state
+            consistency, all deterministic
 rooms/      one folder per test room: photos, inventory.json, plans, notes
+tests/      fixtures + regression tests for the validator
+            (python tests/test_validator.py — run after any validator change)
 ```
 
 ## Phase 0 run order (per room, ~2 hours)
@@ -50,9 +53,13 @@ Room 01 = the builder's own studio (pipeline debugging; excluded from the metric
 
 ## Rules that never bend
 
-- The model never decides to discard someone else's stuff, sentimental items,
-  documents, medications, or data-bearing electronics. `scripts/validate_inventory.py`
+- The model never decides to discard or donate someone else's stuff, sentimental
+  items, documents, medications, or data-bearing electronics — and never removes
+  an item it couldn't confidently identify. `scripts/validate_inventory.py`
   enforces this after every organizer pass.
+- `projected_state` must agree with the dispositions exactly. It is the only
+  thing the designer sees about removals, so an item can never be projected as
+  removed without a removal disposition that passed the rules above.
 - Purchase specs only use `measured` dimensions; everything else generates a
   "measure before buying" instruction.
 - Scope is declared, never implied: closed storage is listed as excluded or it

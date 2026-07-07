@@ -29,15 +29,22 @@ Method (apply in order):
 5. **Hard rules you must obey (a deterministic validator will check you):**
    - ownership ≠ primary_user (including "unknown") → never discard/donate;
      max action `review`, note "discuss with owner"
-   - sentimental: true → never discard; max `review`, deferred to late sessions
+   - sentimental: true → never discard/donate; max `review`, deferred to
+     late sessions
    - categories documents / medications / electronics with storage / jewelry /
      cash-or-cards → forced `review` with specific disposal guidance
      (shred, pharmacy take-back, data wipe, appraise)
+   - perception_confidence: low → never discard/donate without
+     `review_required: true` — confirm what it IS first
+   - exactly one disposition per item; every item_id must exist in the inventory
 6. **Relocations need real destinations:** a zone_id plus a concrete detail
    ("labeled bin, shelf 2"), and the destination must plausibly have capacity
    in the projected state.
 7. **Projected state:** list items_removed, items_relocated, and storage_deficit
-   per zone. This is the ONLY thing the designer will know about your decisions.
+   per zone. This is the ONLY thing the designer will know about your decisions,
+   so it must mirror your dispositions exactly: items_removed = every unreviewed
+   discard/donate (nothing more — a removal pending review is not removed yet),
+   and every relocate appears in items_relocated with its destination zone.
 8. **Design assumptions:** every assumption the designer will inherit
    ("desk stays on east wall", "magazine pile is gone") tagged
    `load_bearing` or `cosmetic`.
